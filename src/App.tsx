@@ -6,12 +6,6 @@ import { SidebarDrawer } from './components/SidebarDrawer';
 
 // Modals
 import { XiaoxueChamberModal } from './components/modals/XiaoxueChamberModal';
-import { WildBeastHuntModal } from './components/modals/WildBeastHuntModal';
-import { FishingRiverModal } from './components/modals/FishingRiverModal';
-import { Talisman2048Modal } from './components/modals/Talisman2048Modal';
-import { MechanismPuzzleModal } from './components/modals/MechanismPuzzleModal';
-import { EnglishSpellModal } from './components/modals/EnglishSpellModal';
-import { SpiritualFieldAlchemyModal } from './components/modals/SpiritualFieldAlchemyModal';
 import { CultivationStatusModal } from './components/modals/CultivationStatusModal';
 import { WorldMapPortalModal } from './components/modals/WorldMapPortalModal';
 import { WorldMapLayer } from './components/WorldMapLayer';
@@ -132,16 +126,6 @@ export default function App() {
         return;
       }
       setActiveDlc({ id: card.id, title: `${card.title} · DLC`, url: card.targetUrl });
-    } else {
-      // Internal modal fallback
-      if (card.id === 'beast_zone') setActiveModal('beast');
-      else if (card.id === 'fishing_river') setActiveModal('fishing');
-      else if (card.id === 'talisman_puzzle') setActiveModal('talisman');
-      else if (card.id === 'gear_puzzle') setActiveModal('mechanism');
-      else if (card.id === 'english_spells') setActiveModal('english');
-      else if (card.id === 'herb_alchemy') setActiveModal('alchemy');
-      else if (card.id === 'stats_panel') setActiveModal('status');
-      else if (card.id === 'world_map_portal') setIsWorldMapOpen(true);
     }
   };
 
@@ -288,55 +272,13 @@ export default function App() {
         onResetStats={handleReset}
       />
 
-      {/* Modals for All 8 Portals & Chamber */}
+      {/* Active Modals: Chamber & Cultivation Status */}
       <XiaoxueChamberModal
         isOpen={activeModal === 'chamber'}
         onClose={() => setActiveModal(null)}
         stats={stats}
         onUpdateStats={updateStats}
         onTriggerBreakthrough={triggerBreakthrough}
-      />
-
-      <WildBeastHuntModal
-        isOpen={activeModal === 'beast'}
-        onClose={() => setActiveModal(null)}
-        stats={stats}
-        onUpdateStats={updateStats}
-      />
-
-      <FishingRiverModal
-        isOpen={activeModal === 'fishing'}
-        onClose={() => setActiveModal(null)}
-        stats={stats}
-        onUpdateStats={updateStats}
-      />
-
-      <Talisman2048Modal
-        isOpen={activeModal === 'talisman'}
-        onClose={() => setActiveModal(null)}
-        stats={stats}
-        onUpdateStats={updateStats}
-      />
-
-      <MechanismPuzzleModal
-        isOpen={activeModal === 'mechanism'}
-        onClose={() => setActiveModal(null)}
-        stats={stats}
-        onUpdateStats={updateStats}
-      />
-
-      <EnglishSpellModal
-        isOpen={activeModal === 'english'}
-        onClose={() => setActiveModal(null)}
-        stats={stats}
-        onUpdateStats={updateStats}
-      />
-
-      <SpiritualFieldAlchemyModal
-        isOpen={activeModal === 'alchemy'}
-        onClose={() => setActiveModal(null)}
-        stats={stats}
-        onUpdateStats={updateStats}
       />
 
       <CultivationStatusModal

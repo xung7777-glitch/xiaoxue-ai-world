@@ -273,7 +273,7 @@
       "type": "portal",
       "badge": "跨域",
       "spriteId": "map",
-      "targetUrl": "/dlcs/dlc_world_map/index.html",
+      "targetUrl": "/world_map/index.html",
       "frequencyNote": 783.99
     }
   ],

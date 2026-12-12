@@ -11,15 +11,15 @@
 ### 為什麼不需要改名？
 在現代 Web 與瀏覽器標準中，**任何子資料夾的預設首頁本來就是 `index.html`**。
 例如：
-- 當您把外部 GitHub 專案整個放入 `/dlcs/dlc_spellbook/` 資料夾時；
-- 瀏覽器載入 `/dlcs/dlc_spellbook/`，會**自動且唯一的載入該目錄下的 `index.html`**；
+- 當您把外部 GitHub 專案整個放入 `/dlc/dlc_spellbook/` 資料夾時；
+- 瀏覽器載入 `/dlc/dlc_spellbook/`，會**自動且唯一的載入該目錄下的 `index.html`**；
 - 每個 DLC 擁有自己獨立的資料夾（如 `dlc_spellbook`、`dlc_spirit_spring`），彼此完全隔離，因此彼此的 `index.html` 絕不會撞名或衝突！
 
 ---
 
 ## 二、 專案資料夾結構規範 (DLCs Directory)
 
-所有自 GitHub 導入或未來新開發的獨立小程式，一律統一存放於 `/public/dlcs/` 專區：
+所有自 GitHub 導入或未來新開發的獨立小程式，一律統一存放於 `/public/dlc/` 專區：
 
 ```text
 /public
@@ -81,12 +81,12 @@ window.parent.postMessage({
   "subtitle": "填空 App",
   "icon": "💬",
   "type": "learning",
-  "targetUrl": "/dlcs/dlc_spellbook/index.html",
+  "targetUrl": "/dlc/dlc_spellbook/index.html",
   "useExternalDlc": true
 }
 ```
 
-* 當 `useExternalDlc: true` 時，母系統會直接以 **9:16 手遊沙盒** 載入 `/dlcs/dlc_spellbook/index.html`。
+* 當 `useExternalDlc: true` 時，母系統會直接以 **9:16 手遊沙盒** 載入 `/dlc/dlc_spellbook/index.html`。
 * 當 `useExternalDlc: false` 時，母系統會使用原先內建的 React 原型組件作為備用。
 
 ---
